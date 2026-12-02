@@ -1,11 +1,12 @@
+
 <?php
 require_once "conexao.php";
 
 $nome = $_POST['nome'];
 $email = $_POST['email'];
 $senha = $_POST['senha'];
-$foto = $_POST['foto'];
-$tipo_usuario = $_POST['tipo_usuario'];
+
+$tipo_usuario = "usuario";
 
 $senha_nova = password_hash($senha, PASSWORD_DEFAULT);
 
@@ -20,7 +21,8 @@ $caminho_destino = "imagem_usuario/" . $novo_nome;
 
 move_uploaded_file($caminho_temporario, $caminho_destino);
 
-$sql = "INSERT INTO usuario (nome, email, senha, foto, tipo_usuario) VALUES ('$nome', '$email', '$foto', '$tipo_usuario')";
+$sql = "INSERT INTO usuario (nome, email, senha, foto, tipo_usuario)
+VALUES ('$nome', '$email', '$senha_nova', '$novo_nome', '$tipo_usuario')";
 
 mysqli_query($conexao, $sql);
 
